@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Language Translator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        #start {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        #start:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        #stop {
+            background: #f44336;
+            color: white;
+            display: none;
+        }
+        
+        #stop:hover {
+            background: #da190b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        select {
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            min-width: 150px;
+        }
+        
+        .status {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .status.idle {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .status.active {
+            background: #c8e6c9;
+            color: #388e3c;
+            animation: pulse 2s infinite;
+        }
+        
+        .status.error {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .transcript-box {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            min-height: 100px;
+        }
+        
+        .transcript-box h3 {
+            margin-top: 0;
+            color: #555;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .transcript-box p {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+        
+        .info {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        
+        .info h4 {
+            margin-top: 0;
+            color: #856404;
+        }
+        
+        .info ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .info li {
+            margin: 5px 0;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Real-Time Language Translator</h1>
+        
+        <div class="status idle" id="status">
+            Ready to translate. Click Start to begin.
+        </div>
+        
+        <div class="controls">
+            <button id="start">🎤 Start Translation</button>
+            <button id="stop">⏹️ Stop</button>
+            <select id="lang">
+                <option value="Spanish">🇪🇸 Spanish</option>
+                <option value="French">🇫🇷 French</option>
+                <option value="German">🇩🇪 German</option>
+                <option value="Japanese">🇯🇵 Japanese</option>
+                <option value="Farsi"> Farsi</option>
+            </select>
+        </div>
+        
+        <div class="transcript-box">
+            <h3>Original (Your Speech)</h3>
+            <p id="original">Waiting for speech...</p>
+        </div>
+        
+        <div class="transcript-box">
+            <h3>Translation</h3>
+            <p id="translated">Translation will appear here...</p>
+        </div>
+        
+        <div class="info">
+            <h4>How to use:</h4>
+            <ul>
+                <li>Select your target language</li>
+                <li>Click "Start Translation" and allow microphone access</li>
+                <li>Start speaking clearly</li>
+                <li>Your speech will be transcribed and translated in real-time</li>
+                <li>The translated audio will play automatically</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script type="module" src="client.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "realtime-translator",
+  "version": "1.0.0",
+  "description": "Real-time language translation using OpenAI Realtime API",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "node-fetch": "^3.3.2"
+  }
+}
